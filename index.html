@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CKH712의 자료실</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header__brand">
+        <span class="header__logo" aria-hidden="true">◆</span>
+        <h1 class="header__title">CKH712의 자료실</h1>
+      </div>
+      <div class="header__date" id="todayLabel"></div>
+    </header>
+
+    <main class="main">
+      <section class="panel panel--form" aria-labelledby="form-heading">
+        <h2 id="form-heading" class="visually-hidden">할 일 추가</h2>
+        <form class="task-form" id="taskForm" autocomplete="off">
+          <div class="task-form__row">
+            <label class="task-form__label" for="taskTitle">저장 데이터 이름름</label>
+            <input
+              type="text"
+              id="taskTitle"
+              name="title"
+              class="task-form__input"
+              placeholder="저장할 데이터는 무엇인가요?"
+              required
+              maxlength="200"
+            />
+          </div>
+          <div class="task-form__row task-form__row--split">
+            
+          </div>
+          <div class="task-form__row">
+            <label class="task-form__label" for="taskFiles">첨부 파일 (선택)</label>
+            <input
+              type="file"
+              id="taskFiles"
+              name="files"
+              class="task-form__input task-form__input--file"
+              multiple
+            />
+            <span class="task-form__hint">선택한 첨부는 이 기기의 브라우저 저장소(IndexedDB)에 저장됩니다.</span>
+          </div>
+          <button type="submit" class="btn btn--primary">추가</button>
+        </form>
+      </section>
+
+      <section class="panel panel--list" aria-labelledby="list-heading">
+        <div class="list-toolbar">
+          <h2 id="list-heading" class="list-toolbar__title">저장된 자료</h2>
+          
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <button type="button" class="btn btn--ghost btn--small" id="clearDone">선택한 자료 지우기</button>
+      
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
